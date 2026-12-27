@@ -87,22 +87,22 @@ if (!calm) {
 // Nhạc nền
 const music = $('music');
 music.volume = .6;
-const gestures = ['click', 'keydown'];
+// Trình duyệt chặn tự phát thì chờ lần chạm đầu tiên. iPhone không báo click khi chạm vào chữ, ảnh nên cần touchend
+const gestures = ['pointerdown', 'touchend', 'click', 'keydown'];
 function startMusic(e) {
   if (e && $('music-btn').contains(e.target)) return; // nút nhạc tự xử lý
-  // Cuộn chuột hay vuốt chưa đủ để trình duyệt cho phát nhạc, nên chờ lần chạm đầu tiên
-  music.play().then(stopWaiting, (err) => {
-    if (err.name === 'NotAllowedError') gestures.forEach((g) => document.addEventListener(g, startMusic));
-  });
+  music.play().then(stopWaiting, () => {}); // bị chặn thì chờ lần chạm sau
 }
 function stopWaiting() { gestures.forEach((g) => document.removeEventListener(g, startMusic)); }
 $('music-btn').onclick = () => { stopWaiting(); if (music.paused) music.play().catch(console.error); else music.pause(); };
 music.onplay = music.onpause = () => $('music-btn').setAttribute('aria-pressed', !music.paused);
 // Rời trang thì tạm dừng, quay lại thì phát tiếp
-let resume = false;
+let resume = document.hidden;
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) { resume = !music.paused; music.pause(); } else if (resume) music.play().catch(console.error);
 });
+gestures.forEach((g) => document.addEventListener(g, startMusic));
+if (!document.hidden) startMusic();
 
 const cover = $('cover');
 function openCard() {
@@ -111,8 +111,6 @@ function openCard() {
   document.body.classList.remove('closed');
   $('main').inert = false;
   revealed.forEach((el) => observer.observe(el));
-  $('music-btn').hidden = false;
-  startMusic();
   // Giữ trang đứng yên tới khi bìa trượt xong, để đà cuộn không lướt qua ảnh cưới
   setTimeout(() => document.body.classList.remove('locked'), 900);
 }

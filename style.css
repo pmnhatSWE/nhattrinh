@@ -155,8 +155,7 @@ footer { padding: 4rem 1rem; }
 footer img { width: 170px; margin: 0 auto 1rem; }
 footer .script { color: var(--rose); font-size: 3.2rem; line-height: 1.3; }
 
-.music-btn { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 9; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 2px solid var(--white); border-radius: 50%; background: var(--rose); cursor: pointer; }
-.music-btn[hidden] { display: none; }
+.music-btn { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 10; display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 2px solid var(--white); border-radius: 50%; background: var(--rose); cursor: pointer; }
 .music-btn:focus-visible { outline-color: var(--ink); }
 .music-btn svg { width: 22px; fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .music-btn[aria-pressed=true] .off { display: none; }
