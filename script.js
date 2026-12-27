@@ -1,5 +1,10 @@
 // Dán URL web app của Google Apps Script vào đây (xem README.md).
 const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzxzCZEjR8gIs-fZRHxaxPv1oMm-CuqdJHHy3LwWeq9FU8Db9ITFqqJiiXiEUlxcIO0/exec';
+// Hộp quà mừng: điền ngân hàng, số tài khoản; qr là đường dẫn ảnh, ví dụ 'assets/qr-co-dau.png'. Bên nào bỏ trống thì không hiện.
+const GIFTS = [
+  { who: 'Cô dâu', name: 'VÕ THỊ PHƯƠNG TRINH', bank: '', account: '', qr: '' },
+  { who: 'Chú rể', name: 'PHẠM MINH NHẬT', bank: '', account: '', qr: '' },
+];
 const PARTY = new Date('2027-01-10T11:00:00+07:00');
 
 const $ = (id) => document.getElementById(id);
@@ -15,6 +20,45 @@ if (guest) {
 document.body.classList.add('closed', 'locked');
 $('main').inert = true;
 scrollTo(0, 0);
+// Hộp quà mừng
+const gifts = GIFTS.filter((g) => g.account || g.qr);
+$('gift').hidden = !gifts.length;
+const add = (parent, tag, props) => parent.appendChild(Object.assign(document.createElement(tag), props));
+for (const g of gifts) {
+  const item = add($('gift-list'), 'section', {});
+  add(item, 'h3', { textContent: `${g.who} ${g.name}` });
+  if (g.qr) add(item, 'img', { src: g.qr, alt: `Mã QR chuyển khoản cho ${g.name}`, className: 'savable', loading: 'lazy' });
+  if (g.bank) add(item, 'p', { textContent: g.bank });
+  if (g.account) {
+    add(item, 'p', { textContent: g.account, className: 'account savable' });
+    const copy = add(item, 'button', { type: 'button', className: 'btn', textContent: 'Sao chép số tài khoản' });
+    copy.onclick = async () => {
+      try { await navigator.clipboard.writeText(g.account.replace(/\s/g, '')); copy.textContent = 'Đã sao chép'; }
+      catch { copy.textContent = 'Nhấn giữ số tài khoản để sao chép'; }
+    };
+  }
+}
+const giftBox = $('gift-open');
+const giftDialog = $('gift-dialog');
+giftBox.onclick = () => {
+  giftBox.classList.add('open');
+  // Chờ nắp hộp bật lên rồi mới hiện bảng
+  setTimeout(() => { if (!giftDialog.open) giftDialog.showModal(); }, 650);
+};
+$('gift-close').onclick = () => giftDialog.close();
+giftDialog.onclick = (e) => { if (e.target === giftDialog) giftDialog.close(); };
+giftDialog.onclose = () => giftBox.classList.remove('open');
+
+// Chặn lưu ảnh và mở công cụ kiểm tra. Chỉ ngăn thao tác thông thường: trình duyệt nào cũng còn cách khác để xem mã.
+// Mã QR, số tài khoản và ô nhập vẫn dùng được bình thường
+document.addEventListener('contextmenu', (e) => { if (!e.target.closest('input, textarea, .savable')) e.preventDefault(); });
+document.addEventListener('dragstart', (e) => e.preventDefault());
+document.addEventListener('keydown', (e) => {
+  const cmd = e.ctrlKey || e.metaKey;
+  const devtools = e.key === 'F12' || (cmd && (e.shiftKey || e.altKey) && ['KeyI', 'KeyJ', 'KeyC', 'KeyK'].includes(e.code));
+  if (devtools || (cmd && ['KeyU', 'KeyS'].includes(e.code))) e.preventDefault();
+});
+
 // Hiệu ứng: nội dung hiện dần khi cuộn tới, cánh hoa rơi. Tắt khi máy đặt "giảm chuyển động"
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealed = calm ? [] : document.querySelectorAll('.panel > :not(.petal), .plain > *, .plaque, footer > *');

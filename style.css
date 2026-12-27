@@ -12,6 +12,7 @@ html { -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 Philosopher, Georgia, serif; text-align: center; overflow-x: hidden; }
 body.locked { overflow: hidden; }
 img { display: block; max-width: 100%; height: auto; }
+img:not(.savable) { pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
 a { color: inherit; text-underline-offset: 4px; }
 h2, h3, p, .btn { text-wrap: balance; }
 h2 { color: var(--rose); font-size: 1.6rem; line-height: 1.25; margin-bottom: 1.5rem; }
@@ -157,6 +158,34 @@ footer .script { color: var(--rose); font-size: 3.2rem; line-height: 1.3; }
 .music-btn:focus-visible { outline-color: var(--ink); }
 .music-btn svg { width: 22px; fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .music-btn[aria-pressed=true] .off { display: none; }
+
+/* Hộp quà mừng */
+.gift { padding-bottom: 0; }
+.gift-box { display: block; width: 220px; margin: 0 auto 1.5rem; padding: 0; border: 0; background: none; color: var(--rose); font: inherit; cursor: pointer; }
+.gift-box svg { display: block; width: 100%; overflow: visible; }
+.gift-box .shade { fill: var(--blush); }
+.gift-box .left { fill: #fffafa; }
+.gift-box .right { fill: #f7dcde; }
+.gift-box .top { fill: #fff; }
+.gift-box .inside { fill: #dca3ac; }
+.gift-box :is(.left, .right, .top) { stroke: #e2b4ba; stroke-width: 1; stroke-linejoin: round; }
+.gift-box .ribbon { fill: #c4566e; }
+.gift-box .bow { fill: var(--rose); stroke: #8c2940; stroke-width: .7; }
+.gift-box .loop { fill: #8c2940; stroke: none; }
+.gift-box .spark { fill: #c3a04e; }
+.gift-box .lid { transition: transform .6s cubic-bezier(.3,1.5,.5,1); transform-origin: 100px 90px; }
+.gift-box:hover .lid { transform: translateY(-5px); }
+.gift-box.open .lid { transform: translate(14px, -46px) rotate(12deg); }
+dialog { width: min(100% - 2rem, 420px); max-height: calc(100dvh - 2rem); margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--white); color: inherit; }
+dialog::backdrop { background: rgb(80 25 42 / .55); }
+dialog header { position: sticky; top: 0; padding: 1rem 3.5rem; background: var(--rose); }
+dialog h2 { margin: 0; color: var(--white); }
+#gift-close { position: absolute; right: .5rem; top: 50%; width: 44px; height: 44px; margin-top: -22px; padding: 0; border: 0; background: none; color: var(--white); font-size: 1.9rem; line-height: 1; cursor: pointer; }
+#gift-list { padding: .5rem 1.25rem 1.75rem; }
+#gift-list section + section { margin-top: 1.5rem; border-top: 1px solid var(--blush); }
+#gift-list h3 { margin: 1.25rem 0 .8rem; color: var(--rose); }
+#gift-list img { width: 200px; margin: 0 auto .8rem; border-radius: 8px; }
+.account { margin-bottom: .8rem; font-size: 1.4rem; font-weight: 700; }
 
 /* Hiệu ứng */
 .reveal { opacity: 0; }

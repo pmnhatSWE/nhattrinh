@@ -4,6 +4,10 @@ HTML, CSS, JS thuần, không cần cài đặt. Mở `index.html` để xem; đ
 
 Trang đang chạy: https://pmnhatswe.github.io/nhattrinh/. Nếu đổi địa chỉ, sửa `og:url` và `og:image` trong `index.html` để ảnh hiện đúng khi chia sẻ qua Zalo, Facebook.
 
+## Hộp quà mừng
+
+Điền ngân hàng, số tài khoản và ảnh QR vào `GIFTS` ở đầu `script.js`. Để trống cả hai bên thì phần này tự ẩn.
+
 ## Đổi nhạc nền
 
 Thay file `assets/music.mp3` bằng bài khác, giữ nguyên tên. Bản hiện tại là Canon in D của Pachelbel (đã hết bản quyền), tạo bằng máy tính.
