@@ -1,5 +1,5 @@
 // Dán URL web app của Google Apps Script vào đây (xem README.md).
-const ENDPOINT = '';
+const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzxzCZEjR8gIs-fZRHxaxPv1oMm-CuqdJHHy3LwWeq9FU8Db9ITFqqJiiXiEUlxcIO0/exec';
 const PARTY = new Date('2027-01-10T11:00:00+07:00');
 
 const $ = (id) => document.getElementById(id);

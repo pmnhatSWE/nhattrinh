@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc Chỉ xin quyền trên đúng Sheet này */
 // Dán vào Tiện ích mở rộng > Apps Script của một Google Sheet. Hướng dẫn: README.md
 const json = (data) => ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 // Dấu ' ở đầu để Sheet không chạy nội dung của khách như công thức
