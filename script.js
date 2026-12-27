@@ -27,10 +27,10 @@ const add = (parent, tag, props) => parent.appendChild(Object.assign(document.cr
 for (const g of gifts) {
   const item = add($('gift-list'), 'section', {});
   add(item, 'h3', { textContent: `${g.who} ${g.name}` });
-  if (g.qr) add(item, 'img', { src: g.qr, alt: `Mã QR chuyển khoản cho ${g.name}`, className: 'savable', loading: 'lazy' });
+  if (g.qr) add(item, 'img', { src: g.qr, alt: `Mã QR chuyển khoản cho ${g.name}`, loading: 'lazy' });
   if (g.bank) add(item, 'p', { textContent: g.bank });
   if (g.account) {
-    add(item, 'p', { textContent: g.account, className: 'account savable' });
+    add(item, 'p', { textContent: g.account, className: 'account' });
     const copy = add(item, 'button', { type: 'button', className: 'btn', textContent: 'Sao chép số tài khoản' });
     copy.onclick = async () => {
       try { await navigator.clipboard.writeText(g.account.replace(/\s/g, '')); copy.textContent = 'Đã sao chép'; }
@@ -50,8 +50,8 @@ giftDialog.onclick = (e) => { if (e.target === giftDialog) giftDialog.close(); }
 giftDialog.onclose = () => giftBox.classList.remove('open');
 
 // Chặn lưu ảnh và mở công cụ kiểm tra. Chỉ ngăn thao tác thông thường: trình duyệt nào cũng còn cách khác để xem mã.
-// Mã QR, số tài khoản và ô nhập vẫn dùng được bình thường
-document.addEventListener('contextmenu', (e) => { if (!e.target.closest('input, textarea, .savable')) e.preventDefault(); });
+// Ô nhập và số tài khoản vẫn dùng được bình thường
+document.addEventListener('contextmenu', (e) => { if (!e.target.closest('input, textarea, .account')) e.preventDefault(); });
 document.addEventListener('dragstart', (e) => e.preventDefault());
 document.addEventListener('keydown', (e) => {
   const cmd = e.ctrlKey || e.metaKey;
