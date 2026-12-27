@@ -184,7 +184,7 @@ dialog h2 { margin: 0; color: var(--white); }
 #gift-list { padding: .5rem 1.25rem 1.75rem; }
 #gift-list section + section { margin-top: 1.5rem; border-top: 1px solid var(--blush); }
 #gift-list h3 { margin: 1.25rem 0 .8rem; color: var(--rose); }
-#gift-list img { width: 200px; margin: 0 auto .8rem; border-radius: 8px; }
+#gift-list img { width: 270px; margin: 0 auto .8rem; border-radius: 8px; }
 .account { margin-bottom: .8rem; font-size: 1.4rem; font-weight: 700; }
 
 /* Hiệu ứng */

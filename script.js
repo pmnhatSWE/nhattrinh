@@ -3,7 +3,7 @@ const ENDPOINT = 'https://script.google.com/macros/s/AKfycbzxzCZEjR8gIs-fZRHxaxP
 // Hộp quà mừng: điền ngân hàng, số tài khoản; qr là đường dẫn ảnh, ví dụ 'assets/qr-co-dau.png'. Bên nào bỏ trống thì không hiện.
 const GIFTS = [
   { who: 'Cô dâu', name: 'VÕ THỊ PHƯƠNG TRINH', bank: '', account: '', qr: '' },
-  { who: 'Chú rể', name: 'PHẠM MINH NHẬT', bank: '', account: '', qr: '' },
+  { who: 'Chú rể', name: 'PHẠM MINH NHẬT', bank: 'MB Bank', account: '', qr: 'assets/qr-chu-re.png' },
 ];
 const PARTY = new Date('2027-01-10T11:00:00+07:00');
 
