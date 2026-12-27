@@ -1,0 +1,137 @@
+// Dán URL web app của Google Apps Script vào đây (xem README.md).
+const ENDPOINT = '';
+const PARTY = new Date('2027-01-10T11:00:00+07:00');
+
+const $ = (id) => document.getElementById(id);
+
+// Mỗi khách một liên kết riêng: index.html?khach=Anh Tuấn
+const guest = new URLSearchParams(location.search).get('khach')?.trim().slice(0, 80);
+if (guest) {
+  document.querySelectorAll('[data-guest]').forEach((el) => { el.textContent = guest; });
+  document.querySelector('input[name=name]').value = guest;
+}
+
+// Bìa thiệp
+document.body.classList.add('closed', 'locked');
+$('main').inert = true;
+scrollTo(0, 0);
+// Hiệu ứng: nội dung hiện dần khi cuộn tới, cánh hoa rơi. Tắt khi máy đặt "giảm chuyển động"
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const revealed = calm ? [] : document.querySelectorAll('.panel > :not(.petal), .plain > *, .plaque, footer > *');
+revealed.forEach((el) => el.classList.add('reveal'));
+const observer = new IntersectionObserver((entries) => {
+  for (const { isIntersecting, target } of entries) {
+    if (!isIntersecting) continue;
+    target.classList.add('in');
+    observer.unobserve(target);
+  }
+}, { rootMargin: '0px 0px -8% 0px' });
+
+if (!calm) {
+  const layer = document.createElement('div');
+  layer.className = 'petals';
+  layer.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 12; i++) {
+    const petal = document.createElement('i');
+    const size = 10 + Math.random() * 9;
+    petal.style.cssText = `left:${(i + Math.random()) * 100 / 12}%;width:${size}px;height:${size * 1.25}px;--drift:${Math.random() * 160 - 80}px;animation-duration:${10 + Math.random() * 7}s;animation-delay:${Math.random() * 9}s`;
+    layer.append(petal);
+  }
+  document.body.append(layer);
+}
+
+// Nhạc nền
+const music = $('music');
+music.volume = .6;
+const gestures = ['click', 'keydown'];
+function startMusic(e) {
+  if (e && $('music-btn').contains(e.target)) return; // nút nhạc tự xử lý
+  // Cuộn chuột hay vuốt chưa đủ để trình duyệt cho phát nhạc, nên chờ lần chạm đầu tiên
+  music.play().then(stopWaiting, (err) => {
+    if (err.name === 'NotAllowedError') gestures.forEach((g) => document.addEventListener(g, startMusic));
+  });
+}
+function stopWaiting() { gestures.forEach((g) => document.removeEventListener(g, startMusic)); }
+$('music-btn').onclick = () => { stopWaiting(); if (music.paused) music.play().catch(console.error); else music.pause(); };
+music.onplay = music.onpause = () => $('music-btn').setAttribute('aria-pressed', !music.paused);
+// Rời trang thì tạm dừng, quay lại thì phát tiếp
+let resume = false;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { resume = !music.paused; music.pause(); } else if (resume) music.play().catch(console.error);
+});
+
+const cover = $('cover');
+function openCard() {
+  if (cover.classList.contains('gone')) return;
+  cover.classList.add('gone');
+  document.body.classList.remove('closed');
+  $('main').inert = false;
+  revealed.forEach((el) => observer.observe(el));
+  $('music-btn').hidden = false;
+  startMusic();
+  // Giữ trang đứng yên tới khi bìa trượt xong, để đà cuộn không lướt qua ảnh cưới
+  setTimeout(() => document.body.classList.remove('locked'), 900);
+}
+$('open').onclick = openCard;
+
+// Cuộn xuống hoặc vuốt lên cũng mở thiệp; màn hình thấp thì phải cuộn hết bìa trước
+const atEnd = () => cover.scrollTop + cover.clientHeight >= cover.scrollHeight - 2;
+cover.addEventListener('wheel', (e) => { if (e.deltaY > 0 && atEnd()) openCard(); }, { passive: true });
+let swipeFrom = null;
+cover.addEventListener('touchstart', (e) => { swipeFrom = e.touches.length === 1 && atEnd() ? e.touches[0].clientY : null; }, { passive: true });
+cover.addEventListener('touchmove', (e) => { if (swipeFrom !== null && swipeFrom - e.touches[0].clientY > 30) openCard(); }, { passive: true });
+document.addEventListener('keydown', (e) => { if (['ArrowDown', 'PageDown', 'End'].includes(e.key) && atEnd()) openCard(); });
+
+// Lịch tháng 1/2027: ngày 1 là thứ Sáu nên có 4 ô trống
+const cells = [...Array(4).fill(''), ...Array.from({ length: 31 }, (_, i) => i + 1)];
+while (cells.length) {
+  const row = $('days').insertRow();
+  for (const day of cells.splice(0, 7)) {
+    const cell = row.insertCell();
+    cell.textContent = day;
+    if (day === 4) { cell.className = 'mass'; cell.title = 'Hôn lễ'; }
+    if (day === 10) { cell.className = 'wed'; cell.title = 'Tiệc cưới'; }
+  }
+}
+
+// Đếm ngược
+const units = $('countdown').querySelectorAll('b');
+function tick() {
+  const s = Math.floor((PARTY - Date.now()) / 1000);
+  if (s <= 0) {
+    clearInterval(timer);
+    $('countdown').classList.add('done');
+    $('countdown').textContent = 'Ngày vui đã đến!';
+    return;
+  }
+  [Math.floor(s / 86400), Math.floor(s / 3600) % 24, Math.floor(s / 60) % 60, s % 60]
+    .forEach((n, i) => { units[i].textContent = n; });
+}
+const timer = setInterval(tick, 1000);
+tick();
+
+// Xác nhận tham dự
+const form = $('rsvp-form');
+form.onsubmit = async (e) => {
+  e.preventDefault();
+  const status = form.querySelector('.status');
+  const button = form.querySelector('.btn');
+  if (!ENDPOINT) {
+    status.textContent = 'Chưa gửi được: thiệp chưa kết nối nơi nhận. Bạn vui lòng nhắn trực tiếp cho cô dâu chú rể.';
+    return;
+  }
+  button.disabled = true;
+  status.textContent = 'Đang gửi…';
+  try {
+    const res = await fetch(ENDPOINT, { method: 'POST', body: new URLSearchParams(new FormData(form)) });
+    if (!(await res.json()).ok) throw new Error('rejected');
+    status.textContent = 'Đã gửi phản hồi. Cảm ơn quý khách!';
+  } catch {
+    status.textContent = 'Chưa gửi được. Bạn kiểm tra mạng rồi bấm gửi lại nhé.';
+  }
+  button.disabled = false;
+};
+// Khách xin vắng thì không cần hỏi số người
+form.onchange = (e) => {
+  if (e.target.name === 'attending') $('coming').hidden = $('coming').disabled = e.target.value === 'Xin vắng';
+};
