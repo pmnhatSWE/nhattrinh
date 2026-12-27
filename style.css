@@ -159,6 +159,8 @@ footer .script { color: var(--rose); font-size: 3.2rem; line-height: 1.3; }
 .music-btn:focus-visible { outline-color: var(--ink); }
 .music-btn svg { width: 22px; fill: none; stroke: var(--white); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .music-btn[aria-pressed=true] .off { display: none; }
+.music-btn span { display: none; position: absolute; right: calc(100% + 8px); padding: .35rem .8rem; border-radius: 99px; background: var(--rose); color: var(--white); font: 1rem/1.4 Philosopher, serif; white-space: nowrap; }
+.music-btn.ask span { display: block; }
 
 /* Hộp quà mừng */
 .gift { padding-bottom: 0; }
