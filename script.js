@@ -119,6 +119,10 @@ $('open').onclick = openCard;
 // Cuộn xuống hoặc vuốt lên cũng mở thiệp; màn hình thấp thì phải cuộn hết bìa trước
 const atEnd = () => cover.scrollTop + cover.clientHeight >= cover.scrollHeight - 2;
 cover.addEventListener('wheel', (e) => { if (e.deltaY > 0 && atEnd()) openCard(); }, { passive: true });
+// Bìa vừa màn hình thì không để trình duyệt coi vuốt là cuộn, nhờ vậy nhấc tay lên là được phép phát nhạc
+const fitCover = () => { cover.style.touchAction = cover.scrollHeight > cover.clientHeight ? '' : 'pinch-zoom'; };
+new ResizeObserver(fitCover).observe(cover);
+new ResizeObserver(fitCover).observe(cover.firstElementChild);
 let swipeFrom = null;
 cover.addEventListener('touchstart', (e) => { swipeFrom = e.touches.length === 1 && atEnd() ? e.touches[0].clientY : null; }, { passive: true });
 cover.addEventListener('touchmove', (e) => { if (swipeFrom !== null && swipeFrom - e.touches[0].clientY > 30) openCard(); }, { passive: true });
