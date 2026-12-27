@@ -175,11 +175,12 @@ form.onsubmit = async (e) => {
   }
   button.disabled = false;
 };
-// Khách xin vắng thì không cần hỏi số người; khách Sài Gòn đi dự thì báo có xe đưa đón
+// Khách báo sẽ đến mới hỏi nơi ở và số người; khách Sài Gòn thì báo có xe đưa đón
 form.onchange = () => {
-  const absent = form.elements.attending.value === 'Xin vắng';
-  $('coming').hidden = $('coming').disabled = absent;
-  $('ride').textContent = form.elements.place.value === 'Sài Gòn' && !absent
+  $('coming').hidden = $('coming').disabled = form.elements.attending.value !== 'Sẽ đến';
+  $('ride').textContent = form.elements.place.value === 'Sài Gòn'
     ? 'Gia đình chúng tôi có xe đưa đón quý khách từ Sài Gòn. Mời quý khách tập trung tại điểm hẹn để cùng về chung vui, tan tiệc xe sẽ đưa quý khách trở lại Sài Gòn. Điểm hẹn và giờ xe chạy sẽ được báo trước.'
     : '';
 };
+// Tải lại trang, trình duyệt có thể tự chọn lại câu trả lời cũ mà không báo
+addEventListener('pageshow', form.onchange);

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Philosopher:wght@400;700&family=Pinyon+Script&display=swap">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <noscript><style>.cover{display:none}</style></noscript>
 </head>
 <body>
@@ -188,18 +188,18 @@
         <h2 id="h-rsvp">Quý khách<br>sẽ đến chứ?</h2>
         <label>Họ và tên<input name="name" required maxlength="80" autocomplete="name"></label>
         <label>Số điện thoại<input name="phone" type="tel" maxlength="20" autocomplete="tel"></label>
-        <fieldset aria-describedby="ride">
-          <legend>Quý khách ở đâu?</legend>
-          <label><input type="radio" name="place" value="Sài Gòn" required> Sài Gòn</label>
-          <label><input type="radio" name="place" value="Nơi khác"> Nơi khác</label>
-          <p class="ride" id="ride" role="status"></p>
-        </fieldset>
         <fieldset>
           <legend>Quý khách sẽ đến tham dự chứ?</legend>
           <label><input type="radio" name="attending" value="Sẽ đến" required> Sẽ đến</label>
           <label><input type="radio" name="attending" value="Xin vắng"> Xin vắng</label>
         </fieldset>
-        <fieldset class="coming" id="coming">
+        <fieldset class="coming" id="coming" hidden disabled>
+          <fieldset aria-describedby="ride">
+            <legend>Quý khách ở đâu?</legend>
+            <label><input type="radio" name="place" value="Sài Gòn" required> Sài Gòn</label>
+            <label><input type="radio" name="place" value="Nơi khác"> Nơi khác</label>
+            <p class="ride" id="ride" role="status"></p>
+          </fieldset>
           <label>Quý khách đi mấy người?<input name="guests" type="number" inputmode="numeric" min="1" max="20" value="1" required></label>
         </fieldset>
         <label>Lời nhắn gửi<textarea name="message" maxlength="500" rows="3"></textarea></label>
@@ -249,6 +249,6 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path class="off" d="M3 3l18 18"/></svg>
 </button>
 
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>

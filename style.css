@@ -148,7 +148,7 @@ input[type=radio] { width: 1.1rem; height: 1.1rem; accent-color: var(--rose); ve
 .ride { grid-column: 1 / -1; margin-top: .4rem; font-size: 1rem; line-height: 1.5; color: var(--rose); text-wrap: pretty; }
 .ride:empty { display: none; }
 .coming { display: grid; gap: 1.5rem; }
-.coming label { padding: 0; }
+.coming > label { padding: 0; }
 .coming[hidden] { display: none; }
 
 footer { padding: 4rem 1rem; }
