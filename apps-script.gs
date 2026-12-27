@@ -9,8 +9,8 @@ function doPost(e) {
   if (!(p.name || '').trim()) return json({ ok: false });
   const book = SpreadsheetApp.getActive();
   const rsvp = book.getSheetByName('Tham dự') || book.insertSheet('Tham dự');
-  if (!rsvp.getLastRow()) rsvp.appendRow(['Lúc gửi', 'Họ tên', 'Ở đâu', 'Tham dự', 'Số người', 'Lời nhắn']);
+  if (!rsvp.getLastRow()) rsvp.appendRow(['Lúc gửi', 'Họ tên', 'Ở đâu', 'Tham dự', 'Số người', 'Lời nhắn', 'Điện thoại']);
   const coming = p.attending === 'Sẽ đến';
-  rsvp.appendRow([new Date(), text(p.name, 80), text(p.place, 20), coming ? 'Sẽ đến' : 'Xin vắng', coming ? Number(p.guests) || 1 : 0, text(p.message, 500)]);
+  rsvp.appendRow([new Date(), text(p.name, 80), text(p.place, 20), coming ? 'Sẽ đến' : 'Xin vắng', coming ? Number(p.guests) || 1 : 0, text(p.message, 500), text(p.phone, 20)]);
   return json({ ok: true });
 }
