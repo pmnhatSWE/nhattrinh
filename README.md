@@ -22,4 +22,4 @@ Thêm `?khach=` vào cuối liên kết: `https://pmnhatswe.github.io/nhattrinh/
 2. **Triển khai > Tùy chọn triển khai mới > Ứng dụng web**. Thực thi với tư cách: **Tôi**. Người có quyền truy cập: **Bất kỳ ai**.
 3. Dán URL kết thúc bằng `/exec` vào `ENDPOINT` ở đầu `script.js`.
 
-Phản hồi (gồm số điện thoại, lời nhắn) nằm ở trang "Tham dự" trong Sheet, không hiện trên thiệp.
+Phản hồi (gồm nơi ở, số người, lời nhắn) nằm ở trang "Tham dự" trong Sheet, không hiện trên thiệp.

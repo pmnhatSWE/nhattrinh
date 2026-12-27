@@ -139,12 +139,14 @@ input[type=radio] { width: 1.1rem; height: 1.1rem; accent-color: var(--rose); ve
 .flower { position: absolute; z-index: 1; width: 36%; pointer-events: none; }
 .flower.a { left: -9%; top: -3.5rem; transform: rotate(-20deg); }
 .flower.b { right: -9%; bottom: -3rem; transform: rotate(150deg); }
-#rsvp-form { position: relative; margin: -1px 0; padding: 0 13% .5rem; gap: 1.5rem; background: linear-gradient(var(--frame) 0 0) 4.5% 0 / 2px 100% no-repeat, linear-gradient(var(--frame) 0 0) 95.5% 0 / 2px 100% no-repeat, var(--white); }
+#rsvp-form { position: relative; margin: -1px 0; padding: 0 13% .5rem; gap: 1.5rem; background: linear-gradient(var(--frame) 0 0) calc(4.5% - .9px) 0 / 2px 100% no-repeat, linear-gradient(var(--frame) 0 0) calc(95.5% + .9px) 0 / 2px 100% no-repeat, var(--white); }
 #rsvp-form h2 { margin: -1.2rem 0 0; font-size: 1.9rem; }
 #rsvp-form label, #rsvp-form legend { font-size: 1.12rem; }
 #rsvp-form input:not([type=radio]) { padding: .35rem .1rem; border: 0; border-bottom: 2px dotted var(--rose); border-radius: 0; background: none; }
 #rsvp-form fieldset:not(.coming) { display: grid; grid-template-columns: 1fr 1fr; }
 #rsvp-form legend { padding: 0; }
+.ride { grid-column: 1 / -1; margin-top: .4rem; font-size: 1rem; line-height: 1.5; color: var(--rose); text-wrap: pretty; }
+.ride:empty { display: none; }
 .coming { display: grid; gap: 1.5rem; }
 .coming label { padding: 0; }
 .coming[hidden] { display: none; }
